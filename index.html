@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Document</title>
+  <style>
+    body{
+      font-family:Arial;
+      background:#f4f4f4;
+      display:flex;
+      justify-content:center;
+      padding:30px;
+    }
+    .app{
+      background:white;
+      padding:20px;
+      width:320px;
+      border-radius:10px;
+      box-shadow:0 0 10px #ccc;
+    }
+    input,select,button{
+      width:100%;
+      padding:10px;
+      margin:5px 0;
+    }
+    ul{
+      list-style:none;
+      padding:0;
+    }
+    li{
+      background:#eee;
+      margin:5px 0;
+      padding:8px;
+      border-radius:5px;
+    }
+    .income{color:green;}
+    .expense{color:red;}
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <h2>Bank Tracker</h2>
+
+  <input type="text" id="text" placeholder="Description">
+  <input type="number" id="amount" placeholder="Amount">
+
+  <select id="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+
+  <button onclick="addTransaction()">Add</button>
+
+  <h3>Balance: $<span id="balance">0</span></h3>
+
+  <ul id="list"></ul>
+</div>
+
+<script>
+  let balance = 0;
+
+  function addTransaction(){
+    let text = document.getElementById("text").value;
+    let amount = Number(document.getElementById("amount").value);
+    let type = document.getElementById("type").value;
+
+    if(text==="" || amount==="") return;
+
+    let li = document.createElement("li");
+
+    if(type==="income"){
+      balance += amount;
+      li.innerHTML = `<span class="income">+ $${amount}</span> ${text}`;
+    } else {
+      balance -= amount;
+      li.innerHTML = `<span class="expense">- $${amount}</span> ${text}`;
+    }
+
+    document.getElementById("list").appendChild(li);
+    document.getElementById("balance").innerText = balance;
+    
+    document.getElementById("text").value="";
+    document.getElementById("amount").value="";
+  }
+</script>
+
+</body>
+</html>
